@@ -1,6 +1,6 @@
 import java.util.*;
 
-class Kontak { // Class untuk menyimpan data kontak
+class Kontak { 
     String nama;
     String nomor;
 
@@ -15,7 +15,7 @@ public class PhonebookApp {
     static Scanner in = new Scanner(System.in);
     static ArrayList<Kontak> daftar = new ArrayList<>();
 
-    // ============ 1. Tambah Kontak ============
+    // ============ 1. Tambah Kontak ============ //
     static void tambah() {
         System.out.print("Nama: ");
         String nama = in.nextLine();
@@ -23,11 +23,22 @@ public class PhonebookApp {
         System.out.print("Nomor HP: ");
         String nomor = in.nextLine();
 
+        // Validasi setelah semuanya diinput
+        if (!nama.matches("[a-zA-Z ]+")) {
+            System.out.println("ERROR: Nama tidak valid.\n");
+            return;
+        }
+
+        if (!nomor.matches("[0-9]+")) {
+            System.out.println("ERROR: Nomor HP tidak valid.\n");
+            return;
+        }
+
         daftar.add(new Kontak(nama, nomor));
-        System.out.println("Kontak ditambahkan.\n");
+        System.out.println("Kontak berhasil ditambahkan.\n");
     }
 
-    // ============ 2. Tampil Kontak ============
+    // ============ 2. Tampil Kontak ============ //
     static void tampil() {
         if (daftar.isEmpty()) {
             System.out.println("Daftar kontak kosong.\n");
@@ -41,10 +52,8 @@ public class PhonebookApp {
         System.out.println();
     }
 
-    // ============ 3. Sorting Nama (Selection Sort) ============
-    // Kompleksitas: Best O(n^2), Worst O(n^2)
+    // ============ 3. Sorting Nama (Selection Sort) ============ //
     static void sortNama() {
-
         for (int i = 0; i < daftar.size() - 1; i++) {
             int min = i;
 
@@ -57,20 +66,18 @@ public class PhonebookApp {
             Collections.swap(daftar, i, min);
         }
 
-        System.out.println("Sorting nama selesai (Selection Sort). Kompleksitas O(n^2)\n");
-        tampil(); // otomatis tampil hasil sorting
+        System.out.println("Sorting selesai.\n");
+        tampil();
     }
 
-    // ============ 4. Searching Nama (Linear Search) ============
-    // Kompleksitas: Best O(1), Worst O(n)
+    // ============ 4. Searching Nama (Linear Search) ============ //
     static void search() {
         System.out.print("Cari nama: ");
         String key = in.nextLine();
 
         for (var k : daftar) {
             if (k.nama.equalsIgnoreCase(key)) {
-                System.out.println("Ditemukan: " + k.nama + " - " + k.nomor);
-                System.out.println("Kompleksitas Searching: O(n)\n");
+                System.out.println("Ditemukan: " + k.nama + " - " + k.nomor + "\n");
                 return;
             }
         }
@@ -78,14 +85,13 @@ public class PhonebookApp {
         System.out.println("Kontak tidak ditemukan.\n");
     }
 
-    // ============ 5. Rekursif: Hitung Total Kontak ============
-    // Kompleksitas: O(n)
+    // ============ 5. Rekursif: Hitung Total Kontak ============ //
     static int total(int index) {
         if (index == daftar.size()) return 0;
         return 1 + total(index + 1);
     }
 
-    // ============ MAIN PROGRAM ============
+    // ============ MAIN PROGRAM ============ //
     public static void main(String[] args) {
 
         int pilih = -1;
@@ -94,18 +100,16 @@ public class PhonebookApp {
             System.out.println("=== PHONEBOOK APP ===");
             System.out.println("1. Tambah Kontak");
             System.out.println("2. Tampil Kontak");
-            System.out.println("3. Sorting Nama");
+            System.out.println("3. Sorting Nama Kontak");
             System.out.println("4. Searching Kontak");
             System.out.println("5. Total Kontak (Rekursif)");
             System.out.println("0. Keluar");
             System.out.print("Pilih: ");
 
-            // Input aman (tidak menyebabkan error VS Code)
             String input = in.nextLine().trim();
 
-            // Validasi input angka
             if (!input.matches("\\d+")) {
-                System.out.println("Input harus berupa angka!\n");
+                System.out.println("ERROR: Input harus berupa angka.\n");
                 continue;
             }
 
@@ -116,11 +120,10 @@ public class PhonebookApp {
             else if (pilih == 3) sortNama();
             else if (pilih == 4) search();
             else if (pilih == 5) {
-                System.out.println("Total Kontak: " + total(0));
-                System.out.println("Kompleksitas Rekursif: O(n)\n");
+                System.out.println("Total Kontak: " + total(0) + "\n");
             }
             else if (pilih == 0) System.out.println("Keluar...\n");
-            else System.out.println("Pilihan tidak valid!\n");
+            else System.out.println("ERROR: Pilihan tidak valid.\n");
 
         } while (pilih != 0);
     }
